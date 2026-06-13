@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0a0f" />
+  <title>SURGE — Survivor Shooter</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+  <div id="app">
+
+    <!-- MAIN MENU -->
+    <div id="screen-menu" class="screen active">
+      <div class="menu-bg"></div>
+      <div class="menu-content">
+        <div class="game-logo">
+          <span class="logo-surge">SURGE</span>
+          <span class="logo-sub">SURVIVOR SHOOTER</span>
+        </div>
+        <div class="menu-stats">
+          <div class="stat-box"><span class="stat-val" id="menu-best-wave">0</span><span class="stat-lbl">Best Wave</span></div>
+          <div class="stat-box"><span class="stat-val" id="menu-best-kills">0</span><span class="stat-lbl">Best Kills</span></div>
+        </div>
+        <div class="menu-buttons">
+          <button class="btn-primary" id="btn-play">▶ PLAY</button>
+          <button class="btn-secondary" id="btn-skins">🎨 SKINS</button>
+          <button class="btn-secondary" id="btn-shop">🏪 SHOP</button>
+          <button class="btn-secondary" id="btn-achievements">🏆 ACHIEVEMENTS</button>
+        </div>
+        <div class="tg-hint">Powered by Telegram Mini Apps</div>
+      </div>
+    </div>
+
+    <!-- SKIN SELECTION SCREEN -->
+    <div id="screen-skins" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" id="btn-skins-back">← Back</button>
+        <h2>SKINS</h2>
+        <div></div>
+      </div>
+      <div class="skin-grid" id="skin-grid"></div>
+    </div>
+
+    <!-- SHOP SCREEN -->
+    <div id="screen-shop" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" id="btn-shop-back">← Back</button>
+        <h2>SHOP</h2>
+        <div></div>
+      </div>
+      <div class="shop-content">
+        <div class="shop-section-title">⭐ Daily Rewards</div>
+        <div class="shop-daily-grid" id="shop-daily"></div>
+        <div class="shop-section-title">⚡ Boosters</div>
+        <div class="shop-item-grid" id="shop-boosters"></div>
+        <div class="shop-section-title">🎖 Battle Pass</div>
+        <div class="shop-bp" id="shop-bp"></div>
+        <div class="shop-notice">Payments powered by Telegram Stars — coming soon</div>
+      </div>
+    </div>
+
+    <!-- ACHIEVEMENTS SCREEN -->
+    <div id="screen-achievements" class="screen">
+      <div class="screen-header">
+        <button class="btn-back" id="btn-ach-back">← Back</button>
+        <h2>ACHIEVEMENTS</h2>
+        <div></div>
+      </div>
+      <div class="ach-list" id="ach-list"></div>
+    </div>
+
+    <!-- LEVEL UP SCREEN (overlay) -->
+    <div id="screen-levelup" class="screen overlay hidden">
+      <div class="levelup-box">
+        <div class="levelup-title">LEVEL UP!</div>
+        <div class="levelup-sub">Choose an upgrade</div>
+        <div class="upgrade-cards" id="upgrade-cards"></div>
+      </div>
+    </div>
+
+    <!-- GAME OVER SCREEN -->
+    <div id="screen-gameover" class="screen hidden">
+      <div class="go-box">
+        <div class="go-title">GAME OVER</div>
+        <div class="go-stats" id="go-stats"></div>
+        <div class="go-buttons">
+          <button class="btn-primary" id="btn-restart">↺ RESTART</button>
+          <button class="btn-secondary" id="btn-menu">⌂ MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAUSE SCREEN -->
+    <div id="screen-pause" class="screen overlay hidden">
+      <div class="pause-box">
+        <div class="pause-title">PAUSED</div>
+        <button class="btn-primary" id="btn-resume">▶ RESUME</button>
+        <button class="btn-secondary" id="btn-pause-menu">⌂ MENU</button>
+      </div>
+    </div>
+
+    <!-- GAME CANVAS -->
+    <div id="screen-game" class="screen hidden">
+      <canvas id="game-canvas"></canvas>
+
+      <!-- HUD -->
+      <div id="hud">
+        <div id="hud-top">
+          <div id="hud-health-wrap">
+            <div class="hud-label">HP</div>
+            <div id="hud-health-bar-bg"><div id="hud-health-bar"></div></div>
+            <div id="hud-health-val">100</div>
+          </div>
+          <div id="hud-center">
+            <div id="hud-wave-label">WAVE</div>
+            <div id="hud-wave-val">1</div>
+          </div>
+          <div id="hud-right">
+            <div id="hud-kills">💀 0</div>
+            <div id="hud-fps">60 FPS</div>
+          </div>
+        </div>
+        <div id="hud-xp-wrap">
+          <div id="hud-xp-bar-bg"><div id="hud-xp-bar"></div></div>
+          <div id="hud-level">LVL 1</div>
+        </div>
+        <div id="hud-weapon-wrap">
+          <div id="hud-weapon-icon"></div>
+          <div id="hud-weapon-name">PISTOL</div>
+        </div>
+        <button id="btn-pause-game">⏸</button>
+      </div>
+
+      <!-- MOBILE CONTROLS -->
+      <div id="mobile-controls">
+        <div id="joystick-zone">
+          <div id="joystick-base">
+            <div id="joystick-knob"></div>
+          </div>
+        </div>
+        <div id="fire-zone">
+          <button id="btn-fire">🔴</button>
+          <div id="weapon-switch-btns">
+            <button class="btn-weapon-switch" data-idx="0">P</button>
+            <button class="btn-weapon-switch" data-idx="1">A</button>
+            <button class="btn-weapon-switch" data-idx="2">S</button>
+            <button class="btn-weapon-switch" data-idx="3">R</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
